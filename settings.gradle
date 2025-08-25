@@ -1,0 +1,18 @@
+pluginManagement {
+    includeBuild 'otherPlugins/MyPlugin1'
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
+}
+
+rootProject.name = 'compositeExample'
+include('app', 'list', 'utilities')
+
+includeBuild('otherProjects/OtherProject1') {
+    name = "OtherProject1"
+}
+
+includeBuild('otherProjects/other-project-2') {
+    name = 'other-project-2'
+}

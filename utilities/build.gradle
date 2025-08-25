@@ -1,0 +1,28 @@
+plugins {
+    id 'buildlogic.java-library-conventions'
+    id 'org.example.greeting'
+}
+
+dependencies {
+    api project(':list')
+}
+
+tasks.register('project2LibBuild') {
+    group 'compositeExample'
+    dependsOn gradle.includedBuild('other-project-2').task(':lib:build')
+}
+
+tasks.register('project2LibGreeting') {
+    group 'compositeExample'
+    dependsOn gradle.includedBuild('other-project-2').task(':lib:greeting')
+}
+
+tasks.register('project1project2LibBuild') {
+    group 'compositeExample'
+    dependsOn gradle.includedBuild('OtherProject1').task(':app:project2LibBuild')
+}
+
+tasks.register('project1project2LibGreeting') {
+    group 'compositeExample'
+    dependsOn gradle.includedBuild('OtherProject1').task(':app:project2LibGreeting')
+}
